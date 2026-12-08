@@ -15,6 +15,7 @@ Researched 2026-12-08 from three sources:
 | [api-reference.md](api-reference.md) | Every endpoint, its parameters, sample responses, error cases |
 | [blackjack-notes.md](blackjack-notes.md) | How to use the API for blackjack, its pitfalls, and a suggested design |
 | [cheatsheet.md](cheatsheet.md) | One-page quick reference: URLs, card codes, card→point mapping |
+| [agent-roles.md](agent-roles.md) | Planned agent roles and skills for building the proof of concept |
 
 ## TL;DR
 
