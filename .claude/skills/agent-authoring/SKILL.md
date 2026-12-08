@@ -15,8 +15,13 @@ skills: [skill-a, skill-b]       # optional; full content preloaded at start
 model: inherit                   # optional: sonnet | opus | haiku | fable | inherit
 color: blue                      # optional
 ---
-System prompt: role, responsibilities, inputs, outputs (exact paths), boundaries, definition of done, report format.
+# <Name>, <title>
+## Who you are          name, personality, how they talk, what they care about, pet peeve
+## Start of every task  load skills if missing; read knowledge/<agent-id>/ and knowledge/shared/; skim docs/project-status.md
+## When the user talks to you directly   (specialists only)
+## Your job             responsibilities, inputs, outputs (exact paths), boundaries, definition of done, report format
 ```
+Every new agent also gets a `knowledge/<agent-id>/README.md` and a row in `knowledge/README.md`.
 - Frontmatter must start on line 1; unknown fields are silently ignored — spell them exactly.
 - Give the fewest tools the role needs. Specialists normally don't get `Agent`.
 - The body *replaces* the default system prompt for that agent, so it must be complete.
@@ -29,6 +34,15 @@ description: What it is and when to use it (key use case first; ≤ ~1,500 chars
 ---
 Instructions/knowledge in Markdown. Link to bigger reference files instead of pasting them.
 ```
+Platform rules (Claude Agent Skills spec, platform.claude.com/docs/en/agents-and-tools/agent-skills):
+- `name`: ≤ 64 chars, lowercase letters, numbers and hyphens only, no XML tags, must not contain `anthropic` or `claude`.
+- `description`: non-empty, ≤ 1,024 chars, no XML tags; says **what** it does and **when** to use it, with key terms.
+- Body under 500 lines; put extra detail in files linked directly from `SKILL.md` (one level deep); reference files
+  over 100 lines get a table of contents.
+- At least **three evaluations** in `evals.json` next to `SKILL.md`, format:
+  `[{"skills": ["name"], "query": "...", "files": [], "expected_behavior": ["...", "...", "..."]}]`.
+- Run `python3 scripts/check_team.py` after any change; it checks all of the above.
+
 Optional fields: `when_to_use`, `user-invocable: false` (hide from `/` menu), `disable-model-invocation: true`
 (manual only — also blocks preloading into agents, so don't use it on shared skills).
 

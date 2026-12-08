@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "blackjack-rules"
+    ],
+    "query": "Player splits aces and gets an ace and a king on the first hand. Dealer ends with 20. What happens?",
+    "files": [],
+    "expected_behavior": [
+      "States the split hand is 21, not blackjack",
+      "Pays 1:1 (even money)",
+      "Notes split aces get one card each"
+    ]
+  },
+  {
+    "skills": [
+      "blackjack-rules"
+    ],
+    "query": "Player has a natural blackjack and the dealer shows an ace and also has blackjack. Player took insurance with half their bet. Net result?",
+    "files": [],
+    "expected_behavior": [
+      "Main bet pushes",
+      "Insurance pays 2:1 on the insurance bet",
+      "Gives the net result in units of the original bet (+1 unit)"
+    ]
+  },
+  {
+    "skills": [
+      "blackjack-rules"
+    ],
+    "query": "List the configurable rule variants the settings screen must offer.",
+    "files": [],
+    "expected_behavior": [
+      "Includes decks, S17/H17 and blackjack payout 3:2 vs 6:5",
+      "Includes DAS, split limits, resplit aces, surrender, insurance, penetration",
+      "Marks play money only"
+    ]
+  }
+]

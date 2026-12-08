@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "blackjack-strategy"
+    ],
+    "query": "6 decks, S17, DAS, no surrender: what's the basic strategy play for soft 18 (A,7) against a dealer 3, and against a 9?",
+    "files": [],
+    "expected_behavior": [
+      "vs 3: double, else stand (Ds)",
+      "vs 9: hit",
+      "Answers from the S17 chart, not H17"
+    ]
+  },
+  {
+    "skills": [
+      "blackjack-strategy"
+    ],
+    "query": "Our simulation of 100,000 hands shows basic strategy losing 0.9% under 6D S17 DAS 3:2 rules. Is the engine broken?",
+    "files": [],
+    "expected_behavior": [
+      "Computes the standard error ≈ 1.15/√100000 ≈ 0.36%",
+      "Notes the benchmark is ≈ 0.4% so 0.9% is about 1.4 SE away and not conclusive",
+      "Recommends ≥ 1M hands and seeded identical shoes before concluding"
+    ]
+  },
+  {
+    "skills": [
+      "blackjack-strategy"
+    ],
+    "query": "Running count is +9 with 3 decks remaining in Hi-Lo. Player has 16 vs dealer 10, no surrender. What's the play?",
+    "files": [],
+    "expected_behavior": [
+      "True count = +3",
+      "Stands because the Illustrious 18 index for 16 v 10 is 0",
+      "Explains true count = running count / decks remaining"
+    ]
+  }
+]

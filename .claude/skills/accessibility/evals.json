@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "accessibility"
+    ],
+    "query": "Make the play screen usable with only a keyboard.",
+    "files": [],
+    "expected_behavior": [
+      "Defines shortcuts H/S/D/P/R/N",
+      "Keeps a visible focus ring on glass",
+      "Disabled actions are explained"
+    ]
+  },
+  {
+    "skills": [
+      "accessibility"
+    ],
+    "query": "What does a screen reader user hear when a card is dealt?",
+    "files": [],
+    "expected_behavior": [
+      "Cards announced as words (\"King of Hearts\")",
+      "Uses an aria-live polite region for dealer actions and results",
+      "Announces hand totals including soft/hard"
+    ]
+  },
+  {
+    "skills": [
+      "accessibility"
+    ],
+    "query": "Review this red/green win/lose banner design.",
+    "files": [],
+    "expected_behavior": [
+      "Flags colour-only meaning and adds text/icons",
+      "Checks contrast ratios",
+      "Checks reduced-motion behaviour"
+    ]
+  }
+]

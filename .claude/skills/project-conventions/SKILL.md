@@ -10,10 +10,13 @@ description: Folder layout, where each agent writes its outputs, code style, git
   no gambling links, a visible "for education, not gambling advice" note.
 - Keep it a **proof of concept**: smallest thing that proves the idea; anything else goes to "later".
 - Research lives in `flash-docs/` — read it, don't duplicate it.
+- The user adds knowledge in `knowledge/`; agents read it but don't edit it unless the user asks.
 
 ## Folder layout
 ```
 flash-docs/            research (read-only unless the user asks)
+knowledge/<agent-id>/  each agent's personal knowledge folder (added by the user; read at task start)
+knowledge/shared/      knowledge every agent reads
 docs/
   project-status.md    orchestrator's running status and decision log
   product/             product owner: scope.md, acceptance-criteria.md

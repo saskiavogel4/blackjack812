@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "glass-design-system"
+    ],
+    "query": "Style the count panel as a glass card.",
+    "files": [],
+    "expected_behavior": [
+      "Uses backdrop-filter blur with -webkit- prefix and translucent background tokens",
+      "Adds a fallback for no backdrop-filter support and for reduced transparency",
+      "Uses tabular numbers for the count values"
+    ]
+  },
+  {
+    "skills": [
+      "glass-design-system"
+    ],
+    "query": "Text on our glass action bar is hard to read over the bright felt highlight. Fix it.",
+    "files": [],
+    "expected_behavior": [
+      "Measures contrast against the worst-case background",
+      "Increases tint/background opacity before adding effects",
+      "Targets at least 4.5:1 for text"
+    ]
+  },
+  {
+    "skills": [
+      "glass-design-system"
+    ],
+    "query": "Add a pulsing blur animation to the dealer area for extra drama.",
+    "files": [],
+    "expected_behavior": [
+      "Refuses to animate backdrop-filter and suggests opacity/transform instead",
+      "Mentions the stacked blur layer limit",
+      "Mentions reduced-motion"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "poc-scoping"
+    ],
+    "query": "Should we add user accounts so people can save sessions?",
+    "files": [],
+    "expected_behavior": [
+      "Classifies it as Won't for the PoC",
+      "Suggests browser storage as a Could-have alternative",
+      "Explains the value/cost trade-off"
+    ]
+  },
+  {
+    "skills": [
+      "poc-scoping"
+    ],
+    "query": "Write acceptance criteria for the basic-strategy coach.",
+    "files": [],
+    "expected_behavior": [
+      "Uses given/when/then",
+      "Is testable by the QA agent",
+      "Saves to docs/product/acceptance-criteria.md"
+    ]
+  },
+  {
+    "skills": [
+      "poc-scoping"
+    ],
+    "query": "List the risks for launching the PoC publicly.",
+    "files": [],
+    "expected_behavior": [
+      "Play money only + education disclaimer",
+      "Third-party licences/plan limits for React Bits and 21st.dev",
+      "No personal data collection"
+    ]
+  }
+]

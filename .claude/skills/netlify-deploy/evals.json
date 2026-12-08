@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "netlify-deploy"
+    ],
+    "query": "Set up Netlify for the Vite app.",
+    "files": [],
+    "expected_behavior": [
+      "Creates netlify.toml with npm run build and publish dist",
+      "Adds a CSP allowing deckofcardsapi.com for connect-src and img-src",
+      "Sets NODE_VERSION"
+    ]
+  },
+  {
+    "skills": [
+      "netlify-deploy"
+    ],
+    "query": "Deploy to production now.",
+    "files": [],
+    "expected_behavior": [
+      "Asks for the user's explicit go-ahead first",
+      "Recommends a draft/preview deploy and QA check first",
+      "Gives the CLI command with --prod only after approval"
+    ]
+  },
+  {
+    "skills": [
+      "netlify-deploy"
+    ],
+    "query": "Card images don't load on the deployed site.",
+    "files": [],
+    "expected_behavior": [
+      "Checks the browser console for CSP violations",
+      "Verifies img-src includes https://deckofcardsapi.com",
+      "Records the fix in docs/deploy/deploy.md"
+    ]
+  }
+]

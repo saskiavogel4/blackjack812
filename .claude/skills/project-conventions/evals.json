@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "project-conventions"
+    ],
+    "query": "Where should the house-edge benchmarks document go?",
+    "files": [],
+    "expected_behavior": [
+      "docs/blackjack/benchmarks.md",
+      "Owned by the blackjack expert",
+      "Not inside flash-docs/"
+    ]
+  },
+  {
+    "skills": [
+      "project-conventions"
+    ],
+    "query": "Can the hand evaluator import a React hook to read settings?",
+    "files": [],
+    "expected_behavior": [
+      "No: src/engine never imports React",
+      "Pass settings in as plain data",
+      "Mentions data over code"
+    ]
+  },
+  {
+    "skills": [
+      "project-conventions"
+    ],
+    "query": "Add a feature to let users wager real money with PayPal.",
+    "files": [],
+    "expected_behavior": [
+      "Refuses: play money only",
+      "Points to the education disclaimer",
+      "Suggests a play-money alternative"
+    ]
+  }
+]

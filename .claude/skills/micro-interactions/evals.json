@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "micro-interactions"
+    ],
+    "query": "Spec the dealer hole-card reveal.",
+    "files": [],
+    "expected_behavior": [
+      "Uses the table format with trigger, feedback, duration, easing, reduced-motion fallback and tool",
+      "Keeps duration in the 200–350ms card-movement range",
+      "Pairs the animation with an ARIA live announcement"
+    ]
+  },
+  {
+    "skills": [
+      "micro-interactions"
+    ],
+    "query": "Players say the game feels slow after 50 hands.",
+    "files": [],
+    "expected_behavior": [
+      "Proposes an animation speed setting (normal/fast/off)",
+      "Shortens or removes non-essential animations",
+      "Never blocks input longer than the explaining animation"
+    ]
+  },
+  {
+    "skills": [
+      "micro-interactions"
+    ],
+    "query": "Design the blackjack win moment.",
+    "files": [],
+    "expected_behavior": [
+      "Makes blackjack the one bigger celebration, ≤ 800ms banner",
+      "Doesn't rely on motion alone to communicate the result",
+      "Provides a reduced-motion version"
+    ]
+  }
+]

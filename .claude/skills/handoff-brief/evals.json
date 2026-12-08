@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "handoff-brief"
+    ],
+    "query": "Brief the UX expert to map the customer journey.",
+    "files": [],
+    "expected_behavior": [
+      "Uses the ROLE/GOAL/CONTEXT/INPUTS/TASK/OUTPUT/CONSTRAINTS/DONE WHEN/REPORT BACK template",
+      "Names exact files to read and write",
+      "Reminds the agent of its knowledge folder"
+    ]
+  },
+  {
+    "skills": [
+      "handoff-brief"
+    ],
+    "query": "The engineer's report says the simulator is done but doesn't mention tests.",
+    "files": [],
+    "expected_behavior": [
+      "Checks against DONE WHEN and sends it back with the specific gap",
+      "Doesn't accept the work as complete",
+      "Logs the outcome in docs/project-status.md"
+    ]
+  },
+  {
+    "skills": [
+      "handoff-brief"
+    ],
+    "query": "Plan a new 'insurance' feature across the team.",
+    "files": [],
+    "expected_behavior": [
+      "Breaks it into briefs with dependencies",
+      "Runs independent briefs in parallel",
+      "Puts fixed decisions in CONSTRAINTS"
+    ]
+  }
+]

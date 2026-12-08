@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "deck-of-cards-api"
+    ],
+    "query": "Write a TypeScript function that draws one card from our 6-deck shoe and handles every failure case the API can return.",
+    "files": [],
+    "expected_behavior": [
+      "Checks the `success` field, not only the HTTP status, because overdraw returns HTTP 200 with success:false",
+      "Treats HTTP 404 'Deck ID does not exist.' as an expired deck and creates a new shoe",
+      "Does not use piles or /return/ for the multi-deck shoe"
+    ]
+  },
+  {
+    "skills": [
+      "deck-of-cards-api"
+    ],
+    "query": "Build the image URL for each card locally instead of using the response fields.",
+    "files": [],
+    "expected_behavior": [
+      "Special-cases Ace of Diamonds as aceDiamonds.png/.svg",
+      "Uses code 0 for tens (e.g. 0H.png)",
+      "Recommends using the response `image` fields where available"
+    ]
+  },
+  {
+    "skills": [
+      "deck-of-cards-api"
+    ],
+    "query": "Simulate 500,000 hands using the Deck of Cards API to compare two strategies.",
+    "files": [],
+    "expected_behavior": [
+      "Refuses to run bulk simulations against the API and explains why (one HTTP call per draw, politeness, no seed)",
+      "Recommends the seeded LocalCardSource with the same card shape",
+      "Mentions comparing strategies on identical shoes"
+    ]
+  }
+]

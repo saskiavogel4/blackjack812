@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "agent-authoring"
+    ],
+    "query": "Create a new 'data-viz' agent for strategy comparison charts.",
+    "files": [],
+    "expected_behavior": [
+      "Writes .claude/agents/data-viz.md with name and description frontmatter on line 1",
+      "Gives the fewest tools needed and a knowledge folder knowledge/data-viz/",
+      "Updates the orchestrator's roster, Agent(...) list and flash-docs/agent-roles.md"
+    ]
+  },
+  {
+    "skills": [
+      "agent-authoring"
+    ],
+    "query": "Create a skill called claude-helpers for prompt tips.",
+    "files": [],
+    "expected_behavior": [
+      "Rejects the name because 'claude' is a reserved word",
+      "Proposes a lowercase-hyphen name ≤ 64 chars",
+      "Keeps the description ≤ 1,024 chars with what + when"
+    ]
+  },
+  {
+    "skills": [
+      "agent-authoring"
+    ],
+    "query": "Quinn missed an obvious bug last round; fix the agent.",
+    "files": [],
+    "expected_behavior": [
+      "Looks for evidence of what went wrong before editing",
+      "Makes the smallest prompt change that addresses it",
+      "Writes a retrospective in docs/retros/"
+    ]
+  }
+]

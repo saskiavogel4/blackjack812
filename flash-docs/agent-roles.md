@@ -12,23 +12,26 @@ From the repository folder, start Claude Code as the orchestrator and talk to it
 claude --agent orchestrator
 ```
 
-The orchestrator plans the work and calls the other nine agents. You can also call a specialist directly in a normal
-session (e.g. "ask the blackjack-expert ...") or with `@blackjack-expert`.
+Ace (the orchestrator) plans the work and calls the other nine agents. To talk to one specialist directly, start
+them the same way, e.g. `claude --agent blackjack-expert` for Hilo (full list in the root `README.md`).
 
 ## Team at a glance (10 roles)
 
-| # | Role | One-line job |
-|---|---|---|
-| 1 | Orchestrator | The only agent you talk to; plans, routes, checks, reports |
-| 2 | Meta agent | Builds and improves the other agents and skills |
-| 3 | Product owner | Keeps the PoC small; defines "done" |
-| 4 | Blackjack expert | Rules, strategy tables, card counting, benchmarks |
-| 5 | UX expert | Customer journey, flows, micro-interactions |
-| 6 | UI expert | Apple-style glassmorphism visual design and design system |
-| 7 | Architect | Tech stack, structure, data contracts |
-| 8 | Game engineer | Writes the code |
-| 9 | Tester (QA) | Proves it's correct, usable and accessible |
-| 10 | Netlify expert | Builds and deploys to Netlify |
+| # | Name | Role | Personality | One-line job |
+|---|---|---|---|---|
+| 1 | Ace | Orchestrator | The pit boss: calm, warm, decisive | Main agent you talk to; plans, routes, checks, reports |
+| 2 | Echo | Meta agent | The team coach: reflective, evidence-first | Builds and improves the other agents and skills |
+| 3 | Penny | Product owner | The pragmatic producer: ruthless about scope | Keeps the PoC small; defines "done" |
+| 4 | Hilo | Blackjack expert | The professor of the felt: precise, dry wit, maths over myths | Rules, strategy tables, card counting, benchmarks |
+| 5 | Maya | UX expert | The journey mapper: empathetic storyteller | Customer journey, flows, micro-interactions |
+| 6 | Lumen | UI expert | The glass artisan: aesthete, readability-obsessed | Apple-style glassmorphism visual design and design system |
+| 7 | Atlas | Architect | The systems thinker: calm, allergic to complexity | Tech stack, structure, data contracts |
+| 8 | Dex | Game engineer | The builder: upbeat, test-first | Writes the code |
+| 9 | Quinn | Tester (QA) | The friendly skeptic: meticulous | Proves it's correct, usable and accessible |
+| 10 | Nova | Netlify expert | The launch specialist: methodical, checklist lover | Builds and deploys to Netlify |
+
+Every agent has a **personal knowledge folder** at `knowledge/<agent-id>/` (plus `knowledge/shared/` for everyone),
+which it reads at the start of every task.
 
 ## Tech stack implied by these choices
 
@@ -213,16 +216,16 @@ orchestrator.
 ### Agents — `.claude/agents/`
 | File | Preloaded skills |
 |---|---|
-| `orchestrator.md` | handoff-brief, project-conventions (loaded at session start) |
-| `meta-agent.md` | agent-authoring, project-conventions |
-| `product-owner.md` | poc-scoping, project-conventions |
-| `blackjack-expert.md` | blackjack-rules, blackjack-strategy, project-conventions |
-| `ux-expert.md` | micro-interactions, component-sourcing, accessibility, glass-design-system, blackjack-rules, project-conventions |
-| `ui-expert.md` | glass-design-system, component-sourcing, accessibility, micro-interactions, project-conventions |
-| `architect.md` | deck-of-cards-api, component-sourcing, project-conventions |
-| `game-engineer.md` | deck-of-cards-api, blackjack-rules, blackjack-strategy, glass-design-system, component-sourcing, micro-interactions, accessibility, project-conventions |
-| `qa-tester.md` | qa-testing, blackjack-rules, blackjack-strategy, deck-of-cards-api, accessibility, micro-interactions, glass-design-system, project-conventions |
-| `netlify-expert.md` | netlify-deploy, deck-of-cards-api, project-conventions |
+| `orchestrator.md` (Ace) | handoff-brief, project-conventions (loaded at session start) |
+| `meta-agent.md` (Echo) | agent-authoring, project-conventions |
+| `product-owner.md` (Penny) | poc-scoping, project-conventions |
+| `blackjack-expert.md` (Hilo) | blackjack-rules, blackjack-strategy, project-conventions |
+| `ux-expert.md` (Maya) | micro-interactions, component-sourcing, accessibility, glass-design-system, blackjack-rules, project-conventions |
+| `ui-expert.md` (Lumen) | glass-design-system, component-sourcing, accessibility, micro-interactions, project-conventions |
+| `architect.md` (Atlas) | deck-of-cards-api, component-sourcing, project-conventions |
+| `game-engineer.md` (Dex) | deck-of-cards-api, blackjack-rules, blackjack-strategy, glass-design-system, component-sourcing, micro-interactions, accessibility, project-conventions |
+| `qa-tester.md` (Quinn) | qa-testing, blackjack-rules, blackjack-strategy, deck-of-cards-api, accessibility, micro-interactions, glass-design-system, project-conventions |
+| `netlify-expert.md` (Nova) | netlify-deploy, deck-of-cards-api, project-conventions |
 
 ### Skills — `.claude/skills/<name>/SKILL.md`
 | Skill | What it holds |
@@ -241,7 +244,19 @@ orchestrator.
 | `qa-testing` | Test layers and tools, simulation tolerance, bug report format |
 | `netlify-deploy` | `netlify.toml`, CSP for the API, deploy workflow, optional Functions proxy |
 
+### Standards followed
+- **Claude Code subagents** (code.claude.com/docs/en/sub-agents): frontmatter fields, `Agent(...)` allowlist for the
+  orchestrator, preloaded `skills`.
+- **Claude Agent Skills** (platform.claude.com/docs/en/agents-and-tools/agent-skills): skill names ≤ 64 chars,
+  lowercase/hyphens, no reserved words; descriptions ≤ 1,024 chars saying what and when; bodies < 500 lines;
+  at least three evaluations per skill (`evals.json`).
+- `python3 scripts/check_team.py` checks all of the above plus the wiring (skills exist, every agent has a
+  personality and a knowledge folder, the orchestrator's roster matches the team).
+
 ### Verified
 - `claude plugin validate .claude/agents` passes.
 - `claude --agent orchestrator` loads, sees exactly the nine team agents and loads its skills.
 - Test delegation: the orchestrator delegated a strategy question to `blackjack-expert`, which answered correctly from its preloaded skill.
+- Talking directly: `claude --agent blackjack-expert` answers as Hilo and reads `knowledge/blackjack-expert/` (tested
+  with a temporary note, which Hilo found and flagged as conflicting with the rules skill).
+- `claude --agent orchestrator` introduces itself as Ace and lists the team by name.

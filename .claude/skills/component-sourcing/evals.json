@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "component-sourcing"
+    ],
+    "query": "Add an animated number counter from React Bits for the bankroll.",
+    "files": [],
+    "expected_behavior": [
+      "Uses the shadcn CLI with the @react-bits namespace and the TS-TW variant",
+      "Wraps it in src/ui/components/",
+      "Records it in docs/ui/components.md"
+    ]
+  },
+  {
+    "skills": [
+      "component-sourcing"
+    ],
+    "query": "I found a gorgeous 3D WebGL background on 21st.dev, install it behind the card table.",
+    "files": [],
+    "expected_behavior": [
+      "Checks dependencies/weight (e.g. three.js) and the free-plan/licence before installing",
+      "Considers performance and the glass blur budget",
+      "Asks for approval rather than installing a heavy effect silently"
+    ]
+  },
+  {
+    "skills": [
+      "component-sourcing"
+    ],
+    "query": "Use a 21st.dev slider for the bet amount.",
+    "files": [],
+    "expected_behavior": [
+      "Copies the install command from the component's page",
+      "Restyles it with the glass tokens",
+      "Checks keyboard accessibility"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "skills": [
+      "qa-testing"
+    ],
+    "query": "Write the e2e test for splitting a pair of 8s.",
+    "files": [],
+    "expected_behavior": [
+      "Uses Playwright with API routed to fixtures or LocalCardSource",
+      "Does not depend on live API randomness",
+      "Runs with --trace off"
+    ]
+  },
+  {
+    "skills": [
+      "qa-testing"
+    ],
+    "query": "The simulation sanity test fails intermittently.",
+    "files": [],
+    "expected_behavior": [
+      "Checks the sample size against the standard error",
+      "Uses a fixed seed for reproducibility",
+      "Never skips or weakens the test"
+    ]
+  },
+  {
+    "skills": [
+      "qa-testing"
+    ],
+    "query": "Report: the split button stays enabled when the player has 9 and 7.",
+    "files": [],
+    "expected_behavior": [
+      "Uses the bug report format with severity, steps, expected, actual, evidence, owner",
+      "Routes it to the engineer",
+      "Files it in docs/qa/reports/"
+    ]
+  }
+]
