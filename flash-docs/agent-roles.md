@@ -3,7 +3,17 @@
 Plan for the agents (and their skills) that will build a simple blackjack technique lab on top of the
 Deck of Cards API, deployed to Netlify. Based on the research in this folder.
 
-**Status:** documentation only — none of these agents or skills have been built yet.
+**Status:** built. The agents live in `.claude/agents/` and the skills in `.claude/skills/` (see "Built files" below).
+
+## How to use the team
+From the repository folder, start Claude Code as the orchestrator and talk to it:
+
+```bash
+claude --agent orchestrator
+```
+
+The orchestrator plans the work and calls the other nine agents. You can also call a specialist directly in a normal
+session (e.g. "ask the blackjack-expert ...") or with `@blackjack-expert`.
 
 ## Team at a glance (10 roles)
 
@@ -193,6 +203,45 @@ Write once, give to several agents.
 10. Meta agent reviews the round and improves the agents.
 
 ## Note on the orchestrator
-In Claude Code, sub-agents most likely can't call other sub-agents, so the orchestrator should be the main
-session you talk to (or an agent started as the main session), not a sub-agent. Confirm against the current
-Claude Code docs before building the agents.
+The orchestrator runs as the **main session** (`claude --agent orchestrator`), which lets its `tools` field limit it to
+calling only the nine team agents. Current Claude Code also lets subagents start their own subagents (up to three
+layers deep); the specialists here are deliberately not given the `Agent` tool so all routing goes through the
+orchestrator.
+
+## Built files
+
+### Agents — `.claude/agents/`
+| File | Preloaded skills |
+|---|---|
+| `orchestrator.md` | handoff-brief, project-conventions (loaded at session start) |
+| `meta-agent.md` | agent-authoring, project-conventions |
+| `product-owner.md` | poc-scoping, project-conventions |
+| `blackjack-expert.md` | blackjack-rules, blackjack-strategy, project-conventions |
+| `ux-expert.md` | micro-interactions, component-sourcing, accessibility, glass-design-system, blackjack-rules, project-conventions |
+| `ui-expert.md` | glass-design-system, component-sourcing, accessibility, micro-interactions, project-conventions |
+| `architect.md` | deck-of-cards-api, component-sourcing, project-conventions |
+| `game-engineer.md` | deck-of-cards-api, blackjack-rules, blackjack-strategy, glass-design-system, component-sourcing, micro-interactions, accessibility, project-conventions |
+| `qa-tester.md` | qa-testing, blackjack-rules, blackjack-strategy, deck-of-cards-api, accessibility, micro-interactions, glass-design-system, project-conventions |
+| `netlify-expert.md` | netlify-deploy, deck-of-cards-api, project-conventions |
+
+### Skills — `.claude/skills/<name>/SKILL.md`
+| Skill | What it holds |
+|---|---|
+| `deck-of-cards-api` | Endpoints, quirks and required client design (summarises this folder) |
+| `blackjack-rules` | Default rules, variants, round flow, settlement, edge cases |
+| `blackjack-strategy` | Basic strategy tables, Hi-Lo/KO/Omega II, true count, Illustrious 18, Fab 4, benchmarks, sample sizes |
+| `glass-design-system` | Glassmorphism principles, starter tokens, typography, table layout, performance rules |
+| `component-sourcing` | Choosing/installing React Bits & 21st.dev components with the shadcn CLI; component log |
+| `micro-interactions` | Spec format, required moments, timing and easing guidelines |
+| `accessibility` | WCAG 2.2 AA requirements, keyboard shortcuts, screen readers, reduced motion/transparency |
+| `project-conventions` | Ground rules, folder layout, where each agent writes, code and git rules |
+| `handoff-brief` | Orchestrator's delegation template and result checks |
+| `agent-authoring` | How to write agents/skills; retrospective template |
+| `poc-scoping` | PoC goal, starting MoSCoW proposal, acceptance-criteria format, risk checklist |
+| `qa-testing` | Test layers and tools, simulation tolerance, bug report format |
+| `netlify-deploy` | `netlify.toml`, CSP for the API, deploy workflow, optional Functions proxy |
+
+### Verified
+- `claude plugin validate .claude/agents` passes.
+- `claude --agent orchestrator` loads, sees exactly the nine team agents and loads its skills.
+- Test delegation: the orchestrator delegated a strategy question to `blackjack-expert`, which answered correctly from its preloaded skill.
